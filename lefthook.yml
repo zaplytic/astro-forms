@@ -1,0 +1,38 @@
+# Install or refresh Git hooks with lefthook install.
+pre-commit:
+  piped: true
+  jobs:
+    - name: staged text
+      run: |
+        git --no-pager grep --cached -nIF "$(printf '\342\200\224')" -- {staged_files} && {
+          echo "Remove em dashes from staged files."
+          exit 1
+        }
+        test "$?" -eq 1
+    - name: TypeScript
+      run: npm run typecheck
+
+commit-msg:
+  jobs:
+    - name: commit message
+      run: |
+        node --input-type=module - "{1}" <<'JS'
+        import { readFileSync } from 'node:fs'
+        const message = readFileSync(process.argv[2], 'utf8')
+          .split(/\r?\n/).filter(line => !line.startsWith('#')).join('\n').trimEnd()
+        const [subject, separator] = message.split('\n')
+        if (!/^[a-z]+\([a-z0-9][a-z0-9._/-]*\): \S/.test(subject) || separator) {
+          console.error('Use feat(worker): short description and a blank line before an optional body.')
+          process.exit(1)
+        }
+        if (/\u2014|^\s*co-authored-by:|\b(claude|anthropic|chatgpt|codex|copilot|openai)\b|🤖|\b(?:generated|written|assisted) (?:by|with) (?:an? )?AI\b/im.test(message)) {
+          console.error('Remove attribution and em dashes from the commit message.')
+          process.exit(1)
+        }
+        JS
+
+pre-push:
+  follow: true
+  jobs:
+    - name: CI
+      run: node scripts/ci.mjs

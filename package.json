@@ -1,0 +1,34 @@
+{
+  "name": "@zaplytic/astro-forms",
+  "version": "0.1.0",
+  "description": "Astro forms for Cloudflare D1, Turnstile, Queues and WhatsApp",
+  "license": "ISC",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./worker": "./dist/runtime/worker.js",
+    "./Form.astro": "./src/components/Form.astro",
+    "./Turnstile.astro": "./src/components/Turnstile.astro",
+    "./migrations/*": "./migrations/*"
+  },
+  "files": [
+    "dist",
+    "src/components",
+    "migrations"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "npm run build && node test/forms.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "astro": "^7.5.2",
+    "typescript": "^7.0.2"
+  }
+}

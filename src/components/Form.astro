@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Turnstile from './Turnstile.astro'
+interface Props extends Omit<HTMLAttributes<'form'>,'method'|'action'> {
+  siteKey?: string
+  form?: string
+}
+const { siteKey, form = 'default', ...attrs } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+---
+<form {...attrs} method="post" action={`${base}/api/forms/${form}`}>
+  <slot />
+  <Turnstile {siteKey} {form} />
+  <slot name="submit"><button type="submit">Submit</button></slot>
+</form>

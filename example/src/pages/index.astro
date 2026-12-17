@@ -1,0 +1,19 @@
+---
+import Form from '@zaplytic/astro-forms/Form.astro'
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Travel enquiry</title></head>
+<body>
+<h1>Plan a trip</h1>
+<Form>
+  <label>Name <input name="name" maxlength="80" required /></label>
+  <label>Phone <input name="phone" type="tel" required /></label>
+  <label>Email <input name="email" type="email" /></label>
+  <label>Destination <input name="destination" maxlength="100" required /></label>
+  <label>Travel date <input name="travel_date" type="date" /></label>
+  <label>Message <textarea name="message" maxlength="500"></textarea></label>
+  <button slot="submit">Request a quote</button>
+</Form>
+</body>
+</html>

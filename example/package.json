@@ -1,0 +1,19 @@
+{
+  "name": "travel-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "test": "npm run build && node smoke.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@zaplytic/astro-forms": "file:../zaplytic-astro-forms-0.1.0.tgz",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "cf": "^1.1.0",
+    "miniflare": "^5.20261210.1"
+  }
+}

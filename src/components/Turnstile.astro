@@ -1,0 +1,7 @@
+---
+import config from 'virtual:zaplytic-forms'
+interface Props { siteKey?: string; form?: string }
+const { siteKey = config.siteKey, form = 'default' } = Astro.props
+---
+<div class="cf-turnstile" data-sitekey={siteKey} data-action={form}></div>
+<script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
